@@ -94,3 +94,30 @@ test('GetByPlaceholder Practice', async ({page}) => {
     await page.getByPlaceholder('Enter your username').fill('Doe');
     await page.getByPlaceholder('name@company.com').fill('john@g,ail.com');
 })
+
+//getByTitle()
+test('GetByTitle Practice', async ({page}) => {
+    await page.goto('https://sdetqa.vercel.app/pw-locators-demo-app');  
+    await page.getByTitle('Playwright Locator Practice Lab').isVisible();
+
+
+
+})
+
+//getByAltText()
+test('GetByAltText Practice', async ({page}) => {
+    await page.goto('https://www.way2automation.com/MediShopWebApp/login.html');
+    await page.getByPlaceholder('you@clinic.com').first().fill('trainer@way2automation.com');
+    await page.getByPlaceholder('Enter your password').fill('way2automation');
+    await page.getByRole('checkbox',{name:'remember'}).click();
+    await page.getByRole('button',{name:'Sign in'}).click();
+
+    //getByTestId() -> click on the product and add to cart
+    await page.getByAltText('Aspirin 75mg').click();
+    await page.getByTestId('product_detail_add_to_cart_button').click();
+    page.goBack();
+
+    await page.getByAltText('Salbutamol Inhaler 100mcg').click();
+    await page.getByTestId('product_detail_add_to_cart_button').click();
+    await page.waitForTimeout(3000);
+})
